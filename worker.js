@@ -12,6 +12,7 @@ self.addEventListener('activate', e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
   const r=e.request
   if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return
-  const key=r.mode==='navigate'?'./index.html':r
+  const page=new URL(r.url).pathname.endsWith('/ban-do.html')?'./ban-do.html':'./index.html'
+  const key=r.mode==='navigate'?page:r
   e.respondWith(caches.open(cacheName).then(async c=>(await c.match(key))||fetch(r)))
 })
