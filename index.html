@@ -11,13 +11,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:#063d4c;color:#fff5ce;font:600 clamp(12px,2.2vw,17px) system-ui;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header,footer{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;gap:6px;min-height:42px;flex-wrap:wrap}
-small{color:#96e7cc}button{font:inherit;color:#063d4c;background:#ffd785;border:none;border-radius:10px;padding:9px 12px}
+small{color:#96e7cc}a{color:#96e7cc;text-decoration:underline;text-underline-offset:3px}button{font:inherit;color:#063d4c;background:#ffd785;border:none;border-radius:10px;padding:9px 12px}
 main{flex:1;min-height:0;position:relative;background:#137d99}
 canvas{position:absolute;image-rendering:pixelated}
 </style>
 </head>
 <body>
-<header><span>ĐẢO MẦM <small id="version"></small></span><span id="wood"></span><button id="update">Kiểm tra bản mới</button></header>
+<header><span>ĐẢO MẦM <small id="version"></small></span><span id="wood"></span><a href="./ban-do.html">Bản đồ</a><button id="update">Kiểm tra bản mới</button></header>
 <main id="play"></main>
 <footer><span id="hint">Chạm để đi · Chạm cây để lấy gỗ</span><small id="status">Xoay ngang để chơi</small></footer>
 <script type="module" src="./main.ts"></script>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a4f6b">
+<title>Đảo Mầm · Bờ biển</title>
+<link rel="stylesheet" href="./coast/map.css">
+</head>
+<body>
+<canvas id="sea" aria-label="Đảo ven biển. Kéo để di chuyển, chụm hai ngón để thu phóng, chạm hai lần để căn giữa."></canvas>
+<nav aria-label="Bản đồ" id="tools">
+  <button id="browse" aria-haspopup="dialog">
+    <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#603b26" d="M1 4h1V3h12v1h1v10H1Z"/>
+      <path fill="#ce7235" d="M1 5h14v3H1Zm1 4h12v4H2Z"/>
+      <path fill="#f2a84b" d="M2 4h12v3H2Z M3 9h10v2H3Z"/>
+      <path fill="#ffe39b" d="M2 3h12v1H2ZM3 4h1v4H3Zm9 0h1v4h-1ZM3 9h1v4H3Zm9 0h1v4h-1Z"/>
+      <path fill="#753e28" d="M6 7h4v5H6Z"/>
+      <path fill="#ffda66" d="M7 8h2v3H7Z"/>
+    </svg><span>Xem kho Asset</span>
+  </button>
+  <button id="renew">
+    <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#78ddd1" d="M2 10h12v1h2v3h-3v1H3v-1H0v-3h2Z"/>
+      <path fill="#e8f6f8" d="M0 12h4v1H0Zm9 1h4v1H9Z"/>
+      <path fill="#ffd68c" d="M2 10h2V9h7v1h2v2H2Z"/>
+      <path fill="#ab6d37" d="M6 4h2v3H7v4H5V8h1Z"/>
+      <path fill="#72a446" d="M1 3h3V2h2v1h1V2h3v1h2v2H8v2H7V5H5v1H3V5H1Z"/>
+      <path fill="#c6eb73" d="M2 3h4v1H2ZM8 2h3v1H8V4H7V3h1Z"/>
+      <path fill="#ffd264" d="M13 1h2v1h1v2h-1v1h-2V4h-1V2h1Z"/>
+    </svg><span>Tạo đảo mới</span>
+  </button>
+  <button id="lens" aria-label="Zoom / Reset Camera" title="Zoom / Reset Camera" aria-expanded="false" aria-controls="scales">
+    <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#fff1cc" d="M4 1h6v1h2v2h1v6h-2v2H4v-1H2V9H1V4h1V2h2Z"/>
+      <path fill="#3b9aa6" d="M4 3h6v1h1v5H9v1H5V9H3V4h1Z"/>
+      <path fill="#c6f0ee" d="M5 4h3v1H6v2H4V5h1Z"/>
+      <path fill="#e89a4d" d="M11 10h2v2h2v2h-2v-1h-2Z"/>
+    </svg><span id="level">1×</span><span class="caret"></span>
+  </button>
+  <div id="scales" hidden>
+    <button data-z="1">1×</button><button data-z="2">2×</button><button data-z="3">3×</button><button data-z="4">4×</button>
+    <button id="center" title="Reset Camera (0)">Căn giữa</button>
+  </div>
+</nav>
+<dialog id="library" aria-labelledby="heading">
+  <div class="top">
+    <div class="title"><h1 id="heading">Kho Asset</h1><span id="total"></span></div>
+    <div class="export">
+      <button id="atlas">Tải atlas PNG</button>
+      <button id="metadata" title="Tải tọa độ và điểm neo">JSON</button>
+    </div>
+    <button id="close" aria-label="Đóng kho" autofocus>×</button>
+  </div>
+  <div class="filters">
+    <input id="query" type="search" placeholder="Tìm theo mã ID" aria-label="Tìm theo mã ID" autocomplete="off" autocapitalize="off">
+    <div id="groups">
+      <button data-group="all" aria-pressed="true">Tất cả</button>
+      <button data-group="GND">Nền</button>
+      <button data-group="TRN">Viền</button>
+      <button data-group="WTR">Biển</button>
+      <button data-group="VEG">Bụi cỏ</button>
+      <button data-group="MIC">Chi tiết</button>
+    </div>
+  </div>
+  <div id="grid"></div>
+  <footer>
+    <form id="seedForm">
+      <label for="seed">Seed</label>
+      <input id="seed" aria-label="Seed đảo" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{1,10}" required>
+      <button>Mở đảo</button>
+    </form>
+    <span id="tip">Chạm vào sprite để tải PNG</span>
+    <a id="game" href="./index.html" hidden>Về game</a>
+  </footer>
+</dialog>
+<script type="module" src="./coast/main.ts"></script>
+</body>
+</html>

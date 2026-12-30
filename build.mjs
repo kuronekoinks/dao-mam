@@ -1,7 +1,7 @@
 import { build } from 'vite'
 import { readdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-await build({base:'./',build:{assetsDir:'',chunkSizeWarningLimit:1800}})
+await build({base:'./',build:{rollupOptions:{input:['index.html','ban-do.html']},assetsDir:'',chunkSizeWarningLimit:1800}})
 for (const f of ['icon.png','app.webmanifest']) copyFileSync(f,'dist/'+f)
 const files = readdirSync('dist',{recursive:true,withFileTypes:true})
   .filter(f=>f.isFile()).map(f=>f.parentPath.replaceAll('\\','/').replace(/^dist/,'.')+'/'+f.name).sort()
