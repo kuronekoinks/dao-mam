@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063d4c">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon.png">
+<title>Đảo Mầm</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#063d4c;color:#fff5ce;font:600 clamp(12px,2.2vw,17px) system-ui;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;gap:6px;min-height:42px;flex-wrap:wrap}
+small{color:#96e7cc}button{font:inherit;color:#063d4c;background:#ffd785;border:none;border-radius:10px;padding:9px 12px}
+main{flex:1;min-height:0;position:relative;background:#137d99}
+canvas{position:absolute;image-rendering:pixelated}
+</style>
+</head>
+<body>
+<header><span>ĐẢO MẦM <small id="version"></small></span><span id="wood"></span><button id="update">Kiểm tra bản mới</button></header>
+<main id="play"></main>
+<footer><span id="hint">Chạm để đi · Chạm cây để lấy gỗ</span><small id="status">Xoay ngang để chơi</small></footer>
+<script type="module" src="./main.ts"></script>
+</body></html>
